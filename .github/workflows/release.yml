@@ -1,4 +1,4 @@
-name: Parallax verified release
+﻿name: Parallax verified release
 on: [push, pull_request, workflow_dispatch]
 permissions:
   contents: read
@@ -23,7 +23,7 @@ jobs:
       - name: Build once
         run: docker build -t parallax:local .
       - name: Scan tested image
-        uses: aquasecurity/trivy-action@0.33.1
+        uses: aquasecurity/trivy-action@v0.35.0
         with:
           image-ref: parallax:local
           format: json
@@ -144,3 +144,4 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with: {name: "examination-${{ github.sha }}", path: exports/}
+
