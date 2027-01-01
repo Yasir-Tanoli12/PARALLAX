@@ -8,3 +8,9 @@ coverage
 *.log
 
 exports/
+evidence/
+docs/
+*.bundle
+*.pdf
+.release-*.json
+*.dump

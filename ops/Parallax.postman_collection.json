@@ -26,7 +26,7 @@
           "script": {
             "type": "text/javascript",
             "exec": [
-              "if (pm.response.code === 201) pm.collectionVariables.set('token', pm.response.json().token);"
+              "if (pm.response.code === 201) { pm.collectionVariables.set('token', pm.response.json().token); pm.environment.set('token', pm.response.json().token); }"
             ]
           }
         }
@@ -83,7 +83,7 @@
         ],
         "body": {
           "mode": "raw",
-          "raw": "{\"action\": \"open\", \"version\": 0, \"key\": \"{{$guid}}\"}"
+          "raw": "{\"action\":\"open\",\"version\":{{version}},\"key\":\"{{commandKey}}\"}"
         }
       }
     },
@@ -137,12 +137,248 @@
           }
         ]
       }
+    },
+    {
+      "name": "Private preview",
+      "request": {
+        "method": "POST",
+        "url": "{{base}}/api/show/{{show}}/check",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"target\":{{target}},\"stall\":{{stall}}}"
+        }
+      }
+    },
+    {
+      "name": "queue",
+      "request": {
+        "method": "POST",
+        "url": "{{base}}/api/show/{{show}}",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"key\":\"{{commandKey}}\",\"version\":{{version}},\"action\":\"queue\",\"target\":{{target}}}"
+        }
+      }
+    },
+    {
+      "name": "record",
+      "request": {
+        "method": "POST",
+        "url": "{{base}}/api/show/{{show}}",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"key\":\"{{commandKey}}\",\"version\":{{version}},\"action\":\"record\",\"stall\":{{stall}}}"
+        }
+      }
+    },
+    {
+      "name": "submit",
+      "request": {
+        "method": "POST",
+        "url": "{{base}}/api/show/{{show}}",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"key\":\"{{commandKey}}\",\"version\":{{version}},\"action\":\"submit\"}"
+        }
+      }
+    },
+    {
+      "name": "publish",
+      "request": {
+        "method": "POST",
+        "url": "{{base}}/api/show/{{show}}",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"key\":\"{{commandKey}}\",\"version\":{{version}},\"action\":\"publish\"}"
+        }
+      }
+    },
+    {
+      "name": "Pinned version",
+      "request": {
+        "method": "GET",
+        "url": "{{base}}/api/show/{{show}}?at={{at}}",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Certificate",
+      "request": {
+        "method": "GET",
+        "url": "{{base}}/api/show/{{show}}/certificate",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Analyse edited score",
+      "request": {
+        "method": "POST",
+        "url": "{{base}}/api/score/analyse",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"score\":{{scoreJson}}}"
+        }
+      }
+    },
+    {
+      "name": "Minimum concession",
+      "request": {
+        "method": "POST",
+        "url": "{{base}}/api/score/edits",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"score\":{{scoreJson}}}"
+        }
+      }
+    },
+    {
+      "name": "Caretaker experiment",
+      "request": {
+        "method": "GET",
+        "url": "{{base}}/api/experiment",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Model prediction",
+      "request": {
+        "method": "GET",
+        "url": "{{base}}/api/visibility?contrast=40&focus=80&haze=5",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Sign out",
+      "request": {
+        "method": "POST",
+        "url": "{{base}}/api/logout",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{}"
+        }
+      }
     }
   ],
   "variable": [
     {
       "key": "base",
-      "value": "http://127.0.0.1:3000"
+      "value": "http://127.0.0.1:8080"
     },
     {
       "key": "role",
@@ -159,6 +395,30 @@
     {
       "key": "token",
       "value": ""
+    },
+    {
+      "key": "version",
+      "value": "0"
+    },
+    {
+      "key": "target",
+      "value": "[3,5,16]"
+    },
+    {
+      "key": "stall",
+      "value": "-1"
+    },
+    {
+      "key": "commandKey",
+      "value": "change-before-new-command"
+    },
+    {
+      "key": "at",
+      "value": "0"
+    },
+    {
+      "key": "scoreJson",
+      "value": "{\"title\":\"The Twins\",\"home\":[0,2,16],\"blocked\":[4,9],\"seal\":[0,2,6],\"haze\":[2,12,4,10,20,6,2,3],\"cues\":[{\"tick\":2,\"masks\":[[0,2,4],[1,5],[3,5,7]]},{\"tick\":4,\"masks\":[[3,4,5],[4,5],[3,5,7]]},{\"tick\":6,\"masks\":[[0,2,4],[1,5],[3,5,7]]},{\"tick\":8,\"masks\":[[0,2,4],[0,5],[0,2,7]]}]}"
     }
   ]
 }
