@@ -5,6 +5,7 @@ RUN npm ci
 COPY . .
 RUN npm run build && npm test && npm prune --omit=dev
 FROM node:22-bookworm-slim
+RUN rm -rf /usr/local/lib/node_modules/npm /usr/local/bin/npm /usr/local/bin/npx
 WORKDIR /opt/parallax
 COPY --from=build /opt/parallax/node_modules node_modules
 COPY --from=build /opt/parallax/dist dist
