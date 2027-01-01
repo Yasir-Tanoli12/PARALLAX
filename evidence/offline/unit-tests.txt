@@ -1,0 +1,62 @@
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> parallax-studio@1.0.0 test
+> node --test tests/*.test.cjs
+
+✔ cell numbering x+3y+9z (1.479533ms)
+✔ projection four exact formulas (0.254213ms)
+✔ occluded cube contributes same ray (0.254144ms)
+✔ pixel order irrelevant (0.859948ms)
+✔ extra dark pixel violates exact cue (0.346583ms)
+✔ duplicate cue pixel invalid (0.622329ms)
+✔ unattainable but well-formed score allowed (0.23814ms)
+✔ malformed opening blocked (0.353494ms)
+✔ duplicate home invalid (0.200632ms)
+✔ haze range checked (0.246171ms)
+✔ reject row wrap 2 to 3 (0.187984ms)
+✔ deny swap trajectories (0.122235ms)
+✔ allow vacated destination (0.073261ms)
+✔ stall of vacating cube causes collision (0.244258ms)
+✔ duplicate requested destination denied even stall resolves (0.195175ms)
+✔ more than two moving cubes (0.082995ms)
+✔ vertical move energy two (0.21195ms)
+✔ stalled motor charged requested cost and beat spent (1.599673ms)
+✔ fault flag persists after later full execution (0.43025ms)
+✔ stationary cube cannot stall (0.219842ms)
+✔ second stall forbidden (0.241975ms)
+✔ wait advances beat (0.514696ms)
+✔ caretaker fresh frame no seal but persistent exposure breaches (0.18582ms)
+✔ caretaker stall photo no breach (0.124307ms)
+✔ wall breach occurs on noncue beat (0.175335ms)
+✔ closing labels enforced without cue (0.267684ms)
+✔ focus uses actual movement not requested (0.190057ms)
+✔ energy primary before loss (0.09287ms)
+✔ static occupied sets distinct from assignments (1.657301ms)
+✔ options include wall/cue-losing geometry (0.385752ms)
+✔ guarantee rejects collision on one permitted stall (54.018163ms)
+✔ invalid action payload rejected (1.192249ms)
+✔ operator may not open (0.330218ms)
+✔ queue reserves but does not advance beat (310.062253ms)
+✔ pending target cannot be replaced (1.609418ms)
+✔ stale version rejected (0.608228ms)
+✔ independent two-model optimum comparison (108.488847ms)
+✔ certificate checker rejects absent stall (294.341093ms)
+✔ independent exact optimal certificate (403.643343ms)
+✔ failure proof for impossible closing cue (135.391077ms)
+✔ seeded synthetic score independent cross-check (748.675583ms)
+✔ front corner (3.667404ms)
+✔ far corner (0.176436ms)
+✔ one ray (0.17905ms)
+✔ initial view (1.056524ms)
+✔ authority (1.191157ms)
+✔ open (324.386201ms)
+✔ stationary beat (0.604662ms)
+✔ photometry (0.330168ms)
+ℹ tests 49
+ℹ suites 0
+ℹ pass 49
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2359.361898

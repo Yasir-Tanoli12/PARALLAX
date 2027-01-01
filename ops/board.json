@@ -27,7 +27,7 @@
     {
       "type": "timeseries",
       "id": 2,
-      "title": "HTTP responses per second",
+      "title": "Traffic by replica",
       "gridPos": {
         "x": 12,
         "y": 0,
@@ -40,7 +40,7 @@
       },
       "targets": [
         {
-          "expr": "sum by (status) (rate(parallax_http_seconds_count[2m]))",
+          "expr": "sum by (replica) (rate(parallax_http_requests_total[2m]))",
           "refId": "A"
         }
       ]
@@ -48,7 +48,7 @@
     {
       "type": "timeseries",
       "id": 3,
-      "title": "Read paths per second",
+      "title": "Cache hit ratio",
       "gridPos": {
         "x": 0,
         "y": 8,
@@ -61,7 +61,7 @@
       },
       "targets": [
         {
-          "expr": "sum by (result) (rate(parallax_cache_reads_total[2m]))",
+          "expr": "sum(rate(parallax_cache_reads_total{result=\"hit\"}[2m])) / clamp_min(sum(rate(parallax_cache_reads_total[2m])), 0.001)",
           "refId": "A"
         }
       ]
@@ -111,7 +111,7 @@
     {
       "type": "timeseries",
       "id": 6,
-      "title": "Resident memory in bytes",
+      "title": "HTTP failure ratio",
       "gridPos": {
         "x": 12,
         "y": 16,
@@ -124,7 +124,7 @@
       },
       "targets": [
         {
-          "expr": "process_resident_memory_bytes{job=\"parallax\"}",
+          "expr": "sum(rate(parallax_http_requests_total{status_class=\"5xx\"}[2m])) / clamp_min(sum(rate(parallax_http_requests_total[2m])),0.001)",
           "refId": "A"
         }
       ]

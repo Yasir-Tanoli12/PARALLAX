@@ -1,11 +1,18 @@
 {
-  "version": "logit-1",
+  "kind": "logistic",
   "w": [
     -2.6939861430726713,
     3.9697883335871547,
     3.1858117728738486,
     -2.459816550786133
   ],
-  "brier": 0.16548218061506334,
-  "trainingRows": 1800
+  "version": "logistic-v2",
+  "features": [
+    "contrast/100",
+    "focus/100",
+    "haze/25"
+  ],
+  "trainingRows": 1800,
+  "calibrationVersion": "visibility-v2",
+  "brier": 0.16548218061506334
 }

@@ -1,0 +1,2 @@
+FROM parallax:local
+CMD ["node","-e","process.exit(1)"]

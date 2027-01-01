@@ -1,53 +1,107 @@
-name: Studio
+name: Parallax verified release
 on: [push, pull_request, workflow_dispatch]
 permissions:
   contents: read
 jobs:
   verify:
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      packages: write
+    outputs:
+      image: ${{ steps.publish.outputs.image }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with: {node-version: 22, cache: npm}
       - run: npm ci
       - run: npm run check
-      - run: npm run build && npm test
-      - run: node scripts/setup.cjs && docker build -t parallax:local . && docker compose up --no-build -d --wait
-      - run: BASE_URL=http://127.0.0.1:8080 node --env-file=.env scripts/rehearsal.cjs
-      - run: BASE_URL=http://127.0.0.1:8080 node --env-file=.env scripts/load.cjs
+      - run: npm run build && node --test --test-reporter=tap tests/*.test.cjs > tests.tap
+      - run: npm run compare
+      - name: Audit dependencies
+        run: npm audit --audit-level=high --json > npm-audit.json
+      - name: Build once
+        run: docker build -t parallax:local .
+      - name: Scan tested image
+        uses: aquasecurity/trivy-action@0.33.1
+        with:
+          image-ref: parallax:local
+          format: json
+          output: trivy.json
+          severity: CRITICAL,HIGH
+          exit-code: '1'
+          ignore-unfixed: true
+      - name: Deploy isolated CI stack
+        run: node scripts/setup.cjs && RELEASE_ID="$GITHUB_SHA" docker compose up --no-build -d --wait --wait-timeout 180
+      - run: BASE_URL=http://127.0.0.1:8080 node --env-file=.env scripts/network-verify.cjs
+      - run: BASE_URL=http://127.0.0.1:8080 node --env-file=.env scripts/preferred.cjs "ci-${GITHUB_RUN_ID}" 1 0
+      - run: docker compose exec -T east node scripts/db-check.cjs > db-check.jsonl
+      - run: npx playwright install --with-deps chromium
+      - run: BASE_URL=http://127.0.0.1:8080 node --env-file=.env node_modules/@playwright/test/cli.js test
+      - run: BASE_URL=http://127.0.0.1:8080 PACE_MS=20 node --env-file=.env scripts/load.cjs
       - if: always()
-        run: docker compose down
-  publish:
-    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
-    needs: verify
-    runs-on: ubuntu-latest
-    permissions: {contents: read, packages: write}
-    outputs:
-      image: ${{ steps.image.outputs.ref }}
-    steps:
-      - uses: actions/checkout@v4
-      - uses: docker/login-action@v3
+        run: docker compose ps > compose-status.txt; docker compose logs --no-color > compose-logs.txt; docker compose down
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: verification-${{ github.sha }}
+          path: |
+            tests.tap
+            npm-audit.json
+            trivy.json
+            db-check.jsonl
+            compose-status.txt
+            compose-logs.txt
+            exports/
+            evidence/offline/
+      - if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+        uses: docker/login-action@v3
         with:
           registry: ghcr.io
           username: ${{ github.actor }}
           password: ${{ secrets.GITHUB_TOKEN }}
-      - id: image
+      - if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+        id: publish
         run: |
           repo="ghcr.io/${GITHUB_REPOSITORY,,}"
-          docker build -t "$repo:$GITHUB_SHA" .
+          docker tag parallax:local "$repo:$GITHUB_SHA"
           docker push "$repo:$GITHUB_SHA"
-          echo "ref=$(docker inspect --format='{{index .RepoDigests 0}}' "$repo:$GITHUB_SHA")" >> "$GITHUB_OUTPUT"
-  deploy:
-    if: vars.ENABLE_RELEASE == 'yes'
-    needs: publish
+          echo "image=$(docker inspect --format='{{index .RepoDigests 0}}' "$repo:$GITHUB_SHA")" >> "$GITHUB_OUTPUT"
+  staging:
+    if: vars.ENABLE_RELEASE == 'yes' && needs.verify.outputs.image != ''
+    needs: verify
+    environment: staging
     runs-on: [self-hosted, parallax]
-    environment: studio
-    concurrency: parallax-release
+    concurrency: parallax-staging
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with: {node-version: 22}
       - run: bash ops/release.sh
         env:
-          IMAGE: ${{ needs.publish.outputs.image }}
+          IMAGE: ${{ needs.verify.outputs.image }}
+          RELEASE_ID: ${{ github.sha }}
           RELEASE_DIR: ${{ vars.RELEASE_DIR }}
+          COMPOSE_PROJECT_NAME: parallax-staging
+          EDGE_PORT: 8081
+          PROMETHEUS_PORT: 9091
+          GRAFANA_PORT: 3101
+  examination:
+    if: vars.ENABLE_RELEASE == 'yes' && needs.verify.outputs.image != ''
+    needs: [verify,staging]
+    environment: examination
+    runs-on: [self-hosted, parallax]
+    concurrency: parallax-examination
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: 22}
+      - run: bash ops/release.sh
+        env:
+          IMAGE: ${{ needs.verify.outputs.image }}
+          RELEASE_ID: ${{ github.sha }}
+          RELEASE_DIR: ${{ vars.RELEASE_DIR }}
+          COMPOSE_PROJECT_NAME: parallax-examination
+          EDGE_PORT: 8080
+          PROMETHEUS_PORT: 9090
+          GRAFANA_PORT: 3100

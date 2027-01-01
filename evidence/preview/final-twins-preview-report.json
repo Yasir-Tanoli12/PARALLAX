@@ -1,0 +1,782 @@
+{
+  "show": "final-twins-preview",
+  "score": {
+    "title": "The Twins",
+    "home": [
+      0,
+      2,
+      16
+    ],
+    "blocked": [
+      4,
+      9
+    ],
+    "seal": [
+      0,
+      2,
+      6
+    ],
+    "haze": [
+      2,
+      12,
+      4,
+      10,
+      20,
+      6,
+      2,
+      3
+    ],
+    "cues": [
+      {
+        "tick": 2,
+        "masks": [
+          [
+            0,
+            2,
+            4
+          ],
+          [
+            1,
+            5
+          ],
+          [
+            3,
+            5,
+            7
+          ]
+        ]
+      },
+      {
+        "tick": 4,
+        "masks": [
+          [
+            3,
+            4,
+            5
+          ],
+          [
+            4,
+            5
+          ],
+          [
+            3,
+            5,
+            7
+          ]
+        ]
+      },
+      {
+        "tick": 6,
+        "masks": [
+          [
+            0,
+            2,
+            4
+          ],
+          [
+            1,
+            5
+          ],
+          [
+            3,
+            5,
+            7
+          ]
+        ]
+      },
+      {
+        "tick": 8,
+        "masks": [
+          [
+            0,
+            2,
+            4
+          ],
+          [
+            0,
+            5
+          ],
+          [
+            0,
+            2,
+            7
+          ]
+        ]
+      }
+    ]
+  },
+  "model": {
+    "kind": "logistic",
+    "w": [
+      -2.6939861430726713,
+      3.9697883335871547,
+      3.1858117728738486,
+      -2.459816550786133
+    ],
+    "version": "logistic-v2",
+    "features": [
+      "contrast/100",
+      "focus/100",
+      "haze/25"
+    ],
+    "trainingRows": 1800,
+    "calibrationVersion": "visibility-v2",
+    "brier": 0.16548218061506334
+  },
+  "state": {
+    "cells": [
+      0,
+      2,
+      16
+    ],
+    "previous": [
+      0,
+      5,
+      16
+    ],
+    "tick": 8,
+    "energy": 13,
+    "loss": 1732,
+    "fault": true,
+    "scoreData": {
+      "title": "The Twins",
+      "home": [
+        0,
+        2,
+        16
+      ],
+      "blocked": [
+        4,
+        9
+      ],
+      "seal": [
+        0,
+        2,
+        6
+      ],
+      "haze": [
+        2,
+        12,
+        4,
+        10,
+        20,
+        6,
+        2,
+        3
+      ],
+      "cues": [
+        {
+          "tick": 2,
+          "masks": [
+            [
+              0,
+              2,
+              4
+            ],
+            [
+              1,
+              5
+            ],
+            [
+              3,
+              5,
+              7
+            ]
+          ]
+        },
+        {
+          "tick": 4,
+          "masks": [
+            [
+              3,
+              4,
+              5
+            ],
+            [
+              4,
+              5
+            ],
+            [
+              3,
+              5,
+              7
+            ]
+          ]
+        },
+        {
+          "tick": 6,
+          "masks": [
+            [
+              0,
+              2,
+              4
+            ],
+            [
+              1,
+              5
+            ],
+            [
+              3,
+              5,
+              7
+            ]
+          ]
+        },
+        {
+          "tick": 8,
+          "masks": [
+            [
+              0,
+              2,
+              4
+            ],
+            [
+              0,
+              5
+            ],
+            [
+              0,
+              2,
+              7
+            ]
+          ]
+        }
+      ]
+    },
+    "modelData": {
+      "kind": "logistic",
+      "w": [
+        -2.6939861430726713,
+        3.9697883335871547,
+        3.1858117728738486,
+        -2.459816550786133
+      ],
+      "version": "logistic-v2",
+      "features": [
+        "contrast/100",
+        "focus/100",
+        "haze/25"
+      ],
+      "trainingRows": 1800,
+      "calibrationVersion": "visibility-v2",
+      "brier": 0.16548218061506334
+    },
+    "phase": "Published",
+    "version": 19,
+    "pending": [],
+    "preferred": true,
+    "scoreId": "8896fd4389d39157afc29840ab91b31f8df6f3505fdb4816b997296440040afd",
+    "modelId": "049251ddea2313a27c021618f05fc346449de3b44886d860358fde266e4c5ffd",
+    "receipts": [
+      {
+        "tick": 1,
+        "target": [
+          3,
+          5,
+          16
+        ],
+        "outcome": 0,
+        "cells": [
+          0,
+          5,
+          16
+        ],
+        "energy": 2,
+        "loss": 115
+      },
+      {
+        "tick": 2,
+        "target": [
+          3,
+          5,
+          16
+        ],
+        "outcome": -1,
+        "cells": [
+          3,
+          5,
+          16
+        ],
+        "energy": 3,
+        "loss": 373
+      },
+      {
+        "tick": 3,
+        "target": [
+          12,
+          5,
+          16
+        ],
+        "outcome": -1,
+        "cells": [
+          12,
+          5,
+          16
+        ],
+        "energy": 5,
+        "loss": 510
+      },
+      {
+        "tick": 4,
+        "target": [
+          12,
+          14,
+          16
+        ],
+        "outcome": -1,
+        "cells": [
+          12,
+          14,
+          16
+        ],
+        "energy": 7,
+        "loss": 897
+      },
+      {
+        "tick": 5,
+        "target": [
+          12,
+          5,
+          16
+        ],
+        "outcome": -1,
+        "cells": [
+          12,
+          5,
+          16
+        ],
+        "energy": 9,
+        "loss": 1330
+      },
+      {
+        "tick": 6,
+        "target": [
+          3,
+          5,
+          16
+        ],
+        "outcome": -1,
+        "cells": [
+          3,
+          5,
+          16
+        ],
+        "energy": 11,
+        "loss": 1492
+      },
+      {
+        "tick": 7,
+        "target": [
+          0,
+          5,
+          16
+        ],
+        "outcome": -1,
+        "cells": [
+          0,
+          5,
+          16
+        ],
+        "energy": 12,
+        "loss": 1607
+      },
+      {
+        "tick": 8,
+        "target": [
+          0,
+          2,
+          16
+        ],
+        "outcome": -1,
+        "cells": [
+          0,
+          2,
+          16
+        ],
+        "energy": 13,
+        "loss": 1732
+      }
+    ],
+    "masks": [
+      [
+        0,
+        2,
+        4
+      ],
+      [
+        0,
+        5
+      ],
+      [
+        0,
+        2,
+        7
+      ],
+      [
+        0,
+        2,
+        8
+      ]
+    ],
+    "distance": [
+      0,
+      0,
+      0
+    ],
+    "differences": [
+      {
+        "missing": [],
+        "extra": []
+      },
+      {
+        "missing": [],
+        "extra": []
+      },
+      {
+        "missing": [],
+        "extra": []
+      }
+    ],
+    "match": true,
+    "wall": {
+      "prior": [
+        0,
+        3,
+        8
+      ],
+      "fresh": [
+        0,
+        2,
+        8
+      ],
+      "visible": [
+        0,
+        2,
+        3,
+        8
+      ],
+      "persistent": [
+        3
+      ],
+      "both": [
+        0,
+        8
+      ],
+      "newMarks": [
+        2
+      ],
+      "breach": false,
+      "previousRays": [
+        [
+          "A"
+        ],
+        [],
+        [],
+        [
+          "B"
+        ],
+        [],
+        [],
+        [],
+        [],
+        [
+          "C"
+        ],
+        []
+      ],
+      "currentRays": [
+        [
+          "A"
+        ],
+        [],
+        [
+          "B"
+        ],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [
+          "C"
+        ],
+        []
+      ]
+    },
+    "rays": [
+      [
+        [
+          "A"
+        ],
+        [],
+        [
+          "B"
+        ],
+        [],
+        [
+          "C"
+        ],
+        []
+      ],
+      [
+        [
+          "A",
+          "B"
+        ],
+        [],
+        [],
+        [],
+        [],
+        [
+          "C"
+        ]
+      ],
+      [
+        [
+          "A"
+        ],
+        [],
+        [
+          "B"
+        ],
+        [],
+        [],
+        [],
+        [],
+        [
+          "C"
+        ],
+        []
+      ],
+      [
+        [
+          "A"
+        ],
+        [],
+        [
+          "B"
+        ],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [
+          "C"
+        ],
+        []
+      ]
+    ]
+  },
+  "log": [
+    {
+      "action": "open",
+      "version": 1,
+      "pose": [
+        0,
+        2,
+        16
+      ],
+      "beat": 0,
+      "phase": "Live"
+    },
+    {
+      "action": "queue",
+      "version": 2,
+      "pose": [
+        0,
+        2,
+        16
+      ],
+      "beat": 0,
+      "phase": "Pending"
+    },
+    {
+      "action": "record",
+      "version": 3,
+      "pose": [
+        0,
+        5,
+        16
+      ],
+      "beat": 1,
+      "phase": "Live"
+    },
+    {
+      "action": "queue",
+      "version": 4,
+      "pose": [
+        0,
+        5,
+        16
+      ],
+      "beat": 1,
+      "phase": "Pending"
+    },
+    {
+      "action": "record",
+      "version": 5,
+      "pose": [
+        3,
+        5,
+        16
+      ],
+      "beat": 2,
+      "phase": "Live"
+    },
+    {
+      "action": "queue",
+      "version": 6,
+      "pose": [
+        3,
+        5,
+        16
+      ],
+      "beat": 2,
+      "phase": "Pending"
+    },
+    {
+      "action": "record",
+      "version": 7,
+      "pose": [
+        12,
+        5,
+        16
+      ],
+      "beat": 3,
+      "phase": "Live"
+    },
+    {
+      "action": "queue",
+      "version": 8,
+      "pose": [
+        12,
+        5,
+        16
+      ],
+      "beat": 3,
+      "phase": "Pending"
+    },
+    {
+      "action": "record",
+      "version": 9,
+      "pose": [
+        12,
+        14,
+        16
+      ],
+      "beat": 4,
+      "phase": "Live"
+    },
+    {
+      "action": "queue",
+      "version": 10,
+      "pose": [
+        12,
+        14,
+        16
+      ],
+      "beat": 4,
+      "phase": "Pending"
+    },
+    {
+      "action": "record",
+      "version": 11,
+      "pose": [
+        12,
+        5,
+        16
+      ],
+      "beat": 5,
+      "phase": "Live"
+    },
+    {
+      "action": "queue",
+      "version": 12,
+      "pose": [
+        12,
+        5,
+        16
+      ],
+      "beat": 5,
+      "phase": "Pending"
+    },
+    {
+      "action": "record",
+      "version": 13,
+      "pose": [
+        3,
+        5,
+        16
+      ],
+      "beat": 6,
+      "phase": "Live"
+    },
+    {
+      "action": "queue",
+      "version": 14,
+      "pose": [
+        3,
+        5,
+        16
+      ],
+      "beat": 6,
+      "phase": "Pending"
+    },
+    {
+      "action": "record",
+      "version": 15,
+      "pose": [
+        0,
+        5,
+        16
+      ],
+      "beat": 7,
+      "phase": "Live"
+    },
+    {
+      "action": "queue",
+      "version": 16,
+      "pose": [
+        0,
+        5,
+        16
+      ],
+      "beat": 7,
+      "phase": "Pending"
+    },
+    {
+      "action": "record",
+      "version": 17,
+      "pose": [
+        0,
+        2,
+        16
+      ],
+      "beat": 8,
+      "phase": "Live"
+    },
+    {
+      "action": "submit",
+      "version": 18,
+      "pose": [
+        0,
+        2,
+        16
+      ],
+      "beat": 8,
+      "phase": "Review"
+    },
+    {
+      "action": "publish",
+      "version": 19,
+      "pose": [
+        0,
+        2,
+        16
+      ],
+      "beat": 8,
+      "phase": "Published"
+    }
+  ]
+}

@@ -1,0 +1,784 @@
+{
+  "show": "final-ferryman-preferred-preview",
+  "score": {
+    "title": "The Ferryman",
+    "home": [
+      0,
+      8,
+      13
+    ],
+    "blocked": [
+      5,
+      11
+    ],
+    "seal": [
+      0,
+      4,
+      8
+    ],
+    "haze": [
+      2,
+      12,
+      4,
+      10,
+      20,
+      6,
+      2,
+      3
+    ],
+    "cues": [
+      {
+        "tick": 2,
+        "masks": [
+          [
+            1,
+            4
+          ],
+          [
+            0,
+            2,
+            4
+          ],
+          [
+            1,
+            4,
+            7
+          ]
+        ]
+      },
+      {
+        "tick": 4,
+        "masks": [
+          [
+            4
+          ],
+          [
+            3,
+            4,
+            5
+          ],
+          [
+            1,
+            4,
+            7
+          ]
+        ]
+      },
+      {
+        "tick": 6,
+        "masks": [
+          [
+            1,
+            4
+          ],
+          [
+            0,
+            2,
+            4
+          ],
+          [
+            1,
+            4,
+            7
+          ]
+        ]
+      },
+      {
+        "tick": 8,
+        "masks": [
+          [
+            0,
+            2,
+            4
+          ],
+          [
+            0,
+            2,
+            4
+          ],
+          [
+            0,
+            4,
+            8
+          ]
+        ]
+      }
+    ]
+  },
+  "model": {
+    "kind": "logistic",
+    "w": [
+      -2.6939861430726713,
+      3.9697883335871547,
+      3.1858117728738486,
+      -2.459816550786133
+    ],
+    "version": "logistic-v2",
+    "features": [
+      "contrast/100",
+      "focus/100",
+      "haze/25"
+    ],
+    "trainingRows": 1800,
+    "calibrationVersion": "visibility-v2",
+    "brier": 0.16548218061506334
+  },
+  "state": {
+    "cells": [
+      0,
+      8,
+      13
+    ],
+    "previous": [
+      0,
+      7,
+      13
+    ],
+    "tick": 8,
+    "energy": 13,
+    "loss": 1527,
+    "fault": true,
+    "scoreData": {
+      "title": "The Ferryman",
+      "home": [
+        0,
+        8,
+        13
+      ],
+      "blocked": [
+        5,
+        11
+      ],
+      "seal": [
+        0,
+        4,
+        8
+      ],
+      "haze": [
+        2,
+        12,
+        4,
+        10,
+        20,
+        6,
+        2,
+        3
+      ],
+      "cues": [
+        {
+          "tick": 2,
+          "masks": [
+            [
+              1,
+              4
+            ],
+            [
+              0,
+              2,
+              4
+            ],
+            [
+              1,
+              4,
+              7
+            ]
+          ]
+        },
+        {
+          "tick": 4,
+          "masks": [
+            [
+              4
+            ],
+            [
+              3,
+              4,
+              5
+            ],
+            [
+              1,
+              4,
+              7
+            ]
+          ]
+        },
+        {
+          "tick": 6,
+          "masks": [
+            [
+              1,
+              4
+            ],
+            [
+              0,
+              2,
+              4
+            ],
+            [
+              1,
+              4,
+              7
+            ]
+          ]
+        },
+        {
+          "tick": 8,
+          "masks": [
+            [
+              0,
+              2,
+              4
+            ],
+            [
+              0,
+              2,
+              4
+            ],
+            [
+              0,
+              4,
+              8
+            ]
+          ]
+        }
+      ]
+    },
+    "modelData": {
+      "kind": "logistic",
+      "w": [
+        -2.6939861430726713,
+        3.9697883335871547,
+        3.1858117728738486,
+        -2.459816550786133
+      ],
+      "version": "logistic-v2",
+      "features": [
+        "contrast/100",
+        "focus/100",
+        "haze/25"
+      ],
+      "trainingRows": 1800,
+      "calibrationVersion": "visibility-v2",
+      "brier": 0.16548218061506334
+    },
+    "phase": "Published",
+    "version": 19,
+    "pending": [],
+    "preferred": true,
+    "scoreId": "b499555c70e14a95d7ee0f253ae3bfbdc78e66436746cce88f95a63d617ab161",
+    "modelId": "049251ddea2313a27c021618f05fc346449de3b44886d860358fde266e4c5ffd",
+    "receipts": [
+      {
+        "tick": 1,
+        "target": [
+          1,
+          7,
+          13
+        ],
+        "outcome": 1,
+        "cells": [
+          1,
+          8,
+          13
+        ],
+        "energy": 2,
+        "loss": 115
+      },
+      {
+        "tick": 2,
+        "target": [
+          1,
+          7,
+          13
+        ],
+        "outcome": -1,
+        "cells": [
+          1,
+          7,
+          13
+        ],
+        "energy": 3,
+        "loss": 373
+      },
+      {
+        "tick": 3,
+        "target": [
+          1,
+          16,
+          13
+        ],
+        "outcome": -1,
+        "cells": [
+          1,
+          16,
+          13
+        ],
+        "energy": 5,
+        "loss": 510
+      },
+      {
+        "tick": 4,
+        "target": [
+          10,
+          16,
+          13
+        ],
+        "outcome": -1,
+        "cells": [
+          10,
+          16,
+          13
+        ],
+        "energy": 7,
+        "loss": 732
+      },
+      {
+        "tick": 5,
+        "target": [
+          10,
+          16,
+          13
+        ],
+        "outcome": -1,
+        "cells": [
+          10,
+          16,
+          13
+        ],
+        "energy": 7,
+        "loss": 1020
+      },
+      {
+        "tick": 6,
+        "target": [
+          1,
+          7,
+          13
+        ],
+        "outcome": -1,
+        "cells": [
+          1,
+          7,
+          13
+        ],
+        "energy": 11,
+        "loss": 1287
+      },
+      {
+        "tick": 7,
+        "target": [
+          0,
+          7,
+          13
+        ],
+        "outcome": -1,
+        "cells": [
+          0,
+          7,
+          13
+        ],
+        "energy": 12,
+        "loss": 1402
+      },
+      {
+        "tick": 8,
+        "target": [
+          0,
+          8,
+          13
+        ],
+        "outcome": -1,
+        "cells": [
+          0,
+          8,
+          13
+        ],
+        "energy": 13,
+        "loss": 1527
+      }
+    ],
+    "masks": [
+      [
+        0,
+        2,
+        4
+      ],
+      [
+        0,
+        2,
+        4
+      ],
+      [
+        0,
+        4,
+        8
+      ],
+      [
+        0,
+        4,
+        7
+      ]
+    ],
+    "distance": [
+      0,
+      0,
+      0
+    ],
+    "differences": [
+      {
+        "missing": [],
+        "extra": []
+      },
+      {
+        "missing": [],
+        "extra": []
+      },
+      {
+        "missing": [],
+        "extra": []
+      }
+    ],
+    "match": true,
+    "wall": {
+      "prior": [
+        0,
+        3,
+        7
+      ],
+      "fresh": [
+        0,
+        4,
+        7
+      ],
+      "visible": [
+        0,
+        3,
+        4,
+        7
+      ],
+      "persistent": [
+        3
+      ],
+      "both": [
+        0,
+        7
+      ],
+      "newMarks": [
+        4
+      ],
+      "breach": false,
+      "previousRays": [
+        [
+          "A"
+        ],
+        [],
+        [],
+        [
+          "B"
+        ],
+        [],
+        [],
+        [],
+        [
+          "C"
+        ],
+        [],
+        []
+      ],
+      "currentRays": [
+        [
+          "A"
+        ],
+        [],
+        [],
+        [],
+        [
+          "B"
+        ],
+        [],
+        [],
+        [
+          "C"
+        ],
+        [],
+        []
+      ]
+    },
+    "rays": [
+      [
+        [
+          "A"
+        ],
+        [],
+        [
+          "B"
+        ],
+        [],
+        [
+          "C"
+        ],
+        []
+      ],
+      [
+        [
+          "A"
+        ],
+        [],
+        [
+          "B"
+        ],
+        [],
+        [
+          "C"
+        ],
+        []
+      ],
+      [
+        [
+          "A"
+        ],
+        [],
+        [],
+        [],
+        [
+          "C"
+        ],
+        [],
+        [],
+        [],
+        [
+          "B"
+        ]
+      ],
+      [
+        [
+          "A"
+        ],
+        [],
+        [],
+        [],
+        [
+          "B"
+        ],
+        [],
+        [],
+        [
+          "C"
+        ],
+        [],
+        []
+      ]
+    ]
+  },
+  "log": [
+    {
+      "action": "open",
+      "version": 1,
+      "pose": [
+        0,
+        8,
+        13
+      ],
+      "beat": 0,
+      "phase": "Live"
+    },
+    {
+      "action": "queue",
+      "version": 2,
+      "pose": [
+        0,
+        8,
+        13
+      ],
+      "beat": 0,
+      "phase": "Pending"
+    },
+    {
+      "action": "record",
+      "version": 3,
+      "pose": [
+        1,
+        8,
+        13
+      ],
+      "beat": 1,
+      "phase": "Live"
+    },
+    {
+      "action": "queue",
+      "version": 4,
+      "pose": [
+        1,
+        8,
+        13
+      ],
+      "beat": 1,
+      "phase": "Pending"
+    },
+    {
+      "action": "record",
+      "version": 5,
+      "pose": [
+        1,
+        7,
+        13
+      ],
+      "beat": 2,
+      "phase": "Live"
+    },
+    {
+      "action": "queue",
+      "version": 6,
+      "pose": [
+        1,
+        7,
+        13
+      ],
+      "beat": 2,
+      "phase": "Pending"
+    },
+    {
+      "action": "record",
+      "version": 7,
+      "pose": [
+        1,
+        16,
+        13
+      ],
+      "beat": 3,
+      "phase": "Live"
+    },
+    {
+      "action": "queue",
+      "version": 8,
+      "pose": [
+        1,
+        16,
+        13
+      ],
+      "beat": 3,
+      "phase": "Pending"
+    },
+    {
+      "action": "record",
+      "version": 9,
+      "pose": [
+        10,
+        16,
+        13
+      ],
+      "beat": 4,
+      "phase": "Live"
+    },
+    {
+      "action": "queue",
+      "version": 10,
+      "pose": [
+        10,
+        16,
+        13
+      ],
+      "beat": 4,
+      "phase": "Pending"
+    },
+    {
+      "action": "record",
+      "version": 11,
+      "pose": [
+        10,
+        16,
+        13
+      ],
+      "beat": 5,
+      "phase": "Live"
+    },
+    {
+      "action": "queue",
+      "version": 12,
+      "pose": [
+        10,
+        16,
+        13
+      ],
+      "beat": 5,
+      "phase": "Pending"
+    },
+    {
+      "action": "record",
+      "version": 13,
+      "pose": [
+        1,
+        7,
+        13
+      ],
+      "beat": 6,
+      "phase": "Live"
+    },
+    {
+      "action": "queue",
+      "version": 14,
+      "pose": [
+        1,
+        7,
+        13
+      ],
+      "beat": 6,
+      "phase": "Pending"
+    },
+    {
+      "action": "record",
+      "version": 15,
+      "pose": [
+        0,
+        7,
+        13
+      ],
+      "beat": 7,
+      "phase": "Live"
+    },
+    {
+      "action": "queue",
+      "version": 16,
+      "pose": [
+        0,
+        7,
+        13
+      ],
+      "beat": 7,
+      "phase": "Pending"
+    },
+    {
+      "action": "record",
+      "version": 17,
+      "pose": [
+        0,
+        8,
+        13
+      ],
+      "beat": 8,
+      "phase": "Live"
+    },
+    {
+      "action": "submit",
+      "version": 18,
+      "pose": [
+        0,
+        8,
+        13
+      ],
+      "beat": 8,
+      "phase": "Review"
+    },
+    {
+      "action": "publish",
+      "version": 19,
+      "pose": [
+        0,
+        8,
+        13
+      ],
+      "beat": 8,
+      "phase": "Published"
+    }
+  ]
+}
