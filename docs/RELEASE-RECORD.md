@@ -1,6 +1,7 @@
 # Release and incident record — complete with actual lab evidence
-**Status at packaging:** source implementation and offline/preview evidence present; real Compose, GitHub Actions and registry promotion not verified. Do not submit this template as proof of a successful deployment.
+**Status at packaging:** source implementation and offline/preview evidence present; user reports Docker Engine ready; real Compose, GitHub Actions and registry promotion not verified. Do not submit this template as proof of a successful deployment.
 
+- Repository (user supplied): https://github.com/Yasir-Tanoli12/PARALLAX — privacy and remote history require browser confirmation.
 - Board item / URL: pending actual GitHub board.
 - Reviewed PR / review URL: pending actual reviewer.
 - Source revision / release tag: obtain using `git rev-parse HEAD` and actual tag.

@@ -108,6 +108,12 @@ async function main() {
     ),
   );
   a.deepEqual(rs.map((r) => r.status).sort(), [201, 409]);
+  if (health.storage === "postgresql")
+    a.equal(
+      new Set(rs.map((r) => r.headers.get("x-node"))).size,
+      2,
+      "Race must cross replicas",
+    );
   const winner = rs.findIndex((r) => r.ok),
     result = await rs[winner].json();
   a.equal(result.version, 1);
@@ -150,6 +156,8 @@ async function main() {
     requests: outcomes.length,
     replicas: [...nodes],
     concurrentStatuses: rs.map((r) => r.status),
+    concurrentReplicas: rs.map((r) => r.headers.get("x-node")),
+    concurrentRequestIds: rs.map((r) => r.headers.get("x-request-id")),
     journal: rows,
   };
   fs.mkdirSync("exports", { recursive: true });

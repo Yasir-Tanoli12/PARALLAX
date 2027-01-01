@@ -4,10 +4,10 @@ Use normal Windows PowerShell or VS Code's integrated PowerShell. Do not use an 
 
 ## Step 1 — Extract and check
 
-Download the ZIP to Downloads, then run in Windows PowerShell (replace filename if renamed):
+Download 241919.zip to Downloads, then run in Windows PowerShell (replace filename if renamed):
 
     cd "$HOME\Downloads"
-    Expand-Archive -Path .\Parallax_Complete_Project.zip -DestinationPath .\ParallaxExam
+    Expand-Archive -Path .\241919.zip -DestinationPath .\ParallaxExam
     cd .\ParallaxExam\Parallax
     node -v
     npm.cmd -v
@@ -18,7 +18,17 @@ Download the ZIP to Downloads, then run in Windows PowerShell (replace filename 
 
 Expected: Docker Server information, not only Client. If Engine is unavailable, resolve through authorized lab support; do not claim a deployment. Open this folder in VS Code; use Terminal > New Terminal > PowerShell, not the command palette.
 
-## Step 2 — Local checks (not deployment)
+## Fast path (recommended; initial lab install only)
+
+After extraction, run Step 3 to get the website immediately. Then in the same PowerShell:
+
+    npm.cmd ci
+    docker compose cp east:/opt/parallax/dist ./dist
+    node --env-file=.env scripts/lab-verify.cjs all
+
+The orchestrator runs actual network/DB/browser tests, both public and preferred rehearsals, healthy/interrupted workloads, real Redis/DB outages, alert recovery, separate restore and isolated rollback. It records each phase in exports/lab-session.json and skips successful phases on rerun. Run an individual phase using core, rehearsals, operations, restore, or rollback instead of all. It never runs preview. Step 4–8 below are manual alternatives and troubleshooting commands; do not execute both paths unnecessarily. Capture Grafana dashboard and real critic print PDF in exports.
+
+## Step 2 — Optional local checks (not deployment)
 
     npm.cmd ci
     npm.cmd run check
@@ -108,6 +118,7 @@ Expected: separate environment; first divergence beat 1, reunion beat 2, stall a
     docker compose stop cache
     node --env-file=.env scripts/network-verify.cjs
     docker compose start cache
+    node --env-file=.env scripts/lab-cache-check.cjs
     docker compose stop west
     Start-Sleep -Seconds 25
     (Invoke-RestMethod "http://127.0.0.1:9090/api/v1/alerts") | ConvertTo-Json -Depth 15 | Set-Content exports\lost-replica-alert.json
@@ -192,9 +203,9 @@ The archive includes a Git history bundle with original starter baseline and imp
     git branch baseline origin/baseline
     git remote remove origin
 
-(If branches already exist, skip their creation.) In your browser open https://github.com/new; create a PRIVATE repository named Parallax, empty, no generated README/license. Copy its real HTTPS URL. In PowerShell:
+(If branches already exist, skip their creation.) In your browser open https://github.com/new; confirm the existing PARALLAX repository at https://github.com/Yasir-Tanoli12/PARALLAX is private and empty; if it contains work, do not overwrite it. In PowerShell:
 
-    git remote add origin "https://github.com/YOUR-ACCOUNT/Parallax.git"
+    git remote add origin "https://github.com/Yasir-Tanoli12/PARALLAX.git"
     git push -u origin main
     git push -u origin baseline
     git push -u origin development
@@ -204,20 +215,26 @@ Authenticate through the authorized Git Credential Manager/browser prompt. Never
 2. Pull requests > New pull request; base main, compare development. Request an actual reviewer; inspect Actions checks and merge only when required gates pass.
 3. Settings > Branches / Rulesets: require reviews/checks if plan supports private-repo protection. If unavailable, document it, do not claim configured protection.
 4. Settings > Actions > General: allow package publishing if authorized. On main, Actions publishes the same tested/scanned image to GHCR; record its exact digest from Packages and Actions.
-5. Settings > Environments: create staging and examination. Add approval requirements and private RELEASE_DIR per environment. Configure ENABLE_RELEASE=yes only when authorized self-hosted trusted Linux runner labelled parallax exists; each RELEASE_DIR contains independently generated .env. A Windows-only lab may perform manual local PowerShell release verification and document hosted-runner constraint.
+5. Settings > Environments: create staging and examination. Add required reviewers if available and deployment branch restriction to main. The workflow now deploys the tested immutable digest to separately scoped, isolated GitHub-hosted staging and examination jobs, each generating independent .env credentials. No self-hosted runner or ENABLE_RELEASE variable is needed. Configure required reviewers on both environments BEFORE merging; if your private repository plan does not permit approval rules, secure a documented real reviewer approval and do not falsely claim platform enforcement. Hosted jobs are temporary; use the local digest deployment below for the live lab defence.
 6. Releases > Draft a new release, select reviewed source/tag (e.g. v1.0.0), link actual image digest and required check artifacts. Fill docs/RELEASE-RECORD.md.
 
 Windows manual promotion of registry image after approval, with authorized registry pull access configured (replace placeholders with actual values, never expose tokens):
 
     $env:COMPOSE_PROJECT_NAME="parallax-staging"
     $env:EDGE_PORT="8081"; $env:PROMETHEUS_PORT="9091"; $env:GRAFANA_PORT="3101"
-    .\ops\release.ps1 -Image "ghcr.io/OWNER/parallax@sha256:ACTUAL_DIGEST" -Revision "ACTUAL_COMMIT_SHA"
+    .\ops\release.ps1 -Image "ghcr.io/yasir-tanoli12/parallax@sha256:ACTUAL_DIGEST" -Revision "ACTUAL_COMMIT_SHA"
     $env:COMPOSE_PROJECT_NAME="parallax-examination"
     $env:EDGE_PORT="8085"; $env:PROMETHEUS_PORT="9095"; $env:GRAFANA_PORT="3105"
-    .\ops\release.ps1 -Image "ghcr.io/OWNER/parallax@sha256:ACTUAL_DIGEST" -Revision "ACTUAL_COMMIT_SHA"
+    .\ops\release.ps1 -Image "ghcr.io/yasir-tanoli12/parallax@sha256:ACTUAL_DIGEST" -Revision "ACTUAL_COMMIT_SHA"
 
 Use separately generated credentials for staging and exam (separate working directories/.env), protected settings, and same digest. Do not claim a registry tag/digest or review before it exists.
 
 ## Step 10 — Final submission
+
+After collecting actual evidence and both GitHub approvals, use:
+
+    node scripts/submission.cjs ..\241919.zip "ACTUAL_RELEASE_URL" "ghcr.io/yasir-tanoli12/parallax@sha256:ACTUAL_DIGEST"
+
+The command creates the submission in the parent directory, includes the original manifest-listed source and sanitized evidence exports, regenerates the SHA256 manifest, and excludes raw backups. Do not include credentials/screenshots containing them. Replace the reference placeholders with actual values.
 
 Add real evidence exports (JSON, text logs stripped of credentials, screenshots, critic print PDF), update both trackers honestly and docs/RELEASE-RECORD.md, create a single ZIP renamed to your roll number. Exclude node_modules, dist, public, .env, .git, *.sqlite, *.dump, dependency caches, raw DB backups, browser profiles, credentials/tokens. Include source, lockfile, data, tests, Postman, migrations, deployment configuration, critic report, manifest and individual work record. Preview evidence is not deployment proof.
